@@ -1,0 +1,179 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family:'poppins', sans-serif;
+    box-sizing: border-box; 
+}
+
+body{
+    background-color: #222;
+    position: relative;
+    width :100%; 
+   height : 100%;
+    background-color: #001f7c38;
+
+}
+
+.weather .temp {
+
+    font-size: 50px;
+}
+.weather .city {
+margin-top: 7px;
+    font-size: 40px;
+}
+
+.card .search input{
+    color: white;
+    border: 1px solid #727fdeb4;
+    border-radius: 10px;
+cursor: pointer;
+padding:15px 35px ;
+box-shadow: 0 0 5px #727fde88;
+     background-color: #2200493d; 
+     font-size: 20px;
+height:60px;
+width:80%;
+}
+
+.card input::placeholder {
+    color: lightgray;
+  }
+
+
+
+    .back-vid{
+        right: 0;
+        bottom: 0;
+        z-index: -1;
+        mix-blend-mode: lighten;
+        position: fixed;
+        }
+
+
+.card{
+    width: 90%;
+    max-width: 500px;
+    background: linear-gradient(135deg, #ACC196, #5b548a,#acc200);
+    color: #fff;
+    margin: 100px auto 0;
+    border-radius: 20px;
+    padding: 40px 35px;
+    text-align: center;
+    z-index: 999;
+}
+
+
+
+
+.search{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+
+.search button{
+    background: #ebfffc;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    cursor: pointer;
+    color: white;
+    border: 1px solid #727fdeb4;
+box-shadow: 0 0 5px #727fde88;
+    background-color: white;
+}
+
+.search button img{
+    width: 20px;
+    align-items: center;
+}
+
+.weather-icon{
+    width: 170px;
+    margin-top: 30px;
+}
+
+.weather h1{
+    font-size: 80px;
+    font-weight: 500;
+}
+
+.weather h2{
+    font-size: 45px;
+    font-weight: 400;
+    margin-top: -10px;
+}
+
+.details{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    margin-top: 50 px;
+
+}
+
+.col{
+    display: flex;
+    align-items: center;
+    text-align: left;
+}
+
+.col img{
+    width: 100x;
+}
+
+.humidity , .wind{
+    font-size: 28px;
+    margin-top: -6px;
+}
+
+.error{
+    text-align: left;
+    margin-left: 10px;
+    font-size: 14px;
+    margin-top: 10px;
+    display: none;
+}
+
+
+.forecast {
+    margin-top: 30px;
+    text-align: center;
+    color: white;
+}
+
+.forecast h2 {
+    margin-bottom: 15px;
+    font-size: 24px;
+}
+
+.forecast-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.day-card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    border-radius: 15px;
+    width: 100px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+    transition: transform 0.2s ease;
+}
+
+.day-card:hover {
+    transform: scale(1.05);
+}
+
+.day-card img {
+    width: 50px;
+}

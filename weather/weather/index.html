@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEATHER APP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <video class="back-vid" loop autoplay muted plays-inline src="galaxy.mp4"
+        type="mp4"></video>
+
+
+
+
+    <div class="card">
+        <div class="search">
+            <input type="text" placeholder ="Enter City Name" spellcheck="false">
+            <button><img src="https://www.freeiconspng.com/thumbs/search-icon-png/search-icon-png-5.png"
+                    height="20"></button>
+        </div>
+        <div class="error">
+            <p>invalid city name</p>
+        </div>
+        <div class="weather">
+            <img src="https://cdn1.iconfinder.com/data/icons/flat-mobile-app-icons/128/weather-1024.png"
+                class="weather-icon" height="150">
+            <h1 class="temp">Temperature</h1>
+            <h2 class="city">Place</h2>
+
+            <div class="forecast">
+                <h2>7-Day Forecast</h2>
+                <div class="forecast-cards" id="forecast-cards">
+                    <!-- JS will inject cards here -->
+                </div>
+            </div>
+            
+            <div class="details">
+                <div class="col">
+                    <img src="https://cdn-icons-png.flaticon.com/512/11129/11129166.png" height="100">
+                    <div>
+                        <p class="humidity"> 50%</p>
+                        <p> Humidity</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <img src="https://icon-library.com/images/windy-weather-icon/windy-weather-icon-11.jpg"
+                        height="100">
+                    <div>
+                        <p class="wind"> 15 km/h</p>
+                        <p> Wind Speed</p>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const apikey = "aa94500835a0d356426a5475e0f6aff7";
+        const apiUrl = "https://api.openweathermap.org/data/2.5/weather?units=metric&q=";
+
+        const searchBox = document.querySelector(".search input");
+        const searchBtn = document.querySelector(".search button");
+        const weatherIcon = document.querySelector(".weather-icon");
+
+        async function CheckWeather(city) {
+            const response = await fetch(apiUrl + city + `&appid=${apikey}`);
+
+            if (response.status == 404) {
+                document.querySelector(".error").style.display = "block";
+                document.querySelector(".weather").style.display = "none";
+            } else {
+                var data = await response.json();
+
+
+                console.log(data);
+
+
+                document.querySelector(".city").innerHTML = data.name;
+                document.querySelector(".temp").innerHTML = Math.round(data.main.temp) + "°c";
+                document.querySelector(".humidity").innerHTML = data.main.humidity + "%";
+                document.querySelector(".wind").innerHTML = data.wind.speed + " Km/h";
+
+                if (data.weather[0].main == "Clouds") {
+                    weatherIcon.src = "https://cdn2.iconfinder.com/data/icons/weather-flat-14/64/weather02-1024.png";
+                }
+                else if (data.weather[0].main == "Clear") {
+                    weatherIcon.src = "https://www.iconattitude.com/icons/open_icon_library/status/png/256/weather-clear-3.png";
+                }
+                else if (data.weather[0].main == "Rain") {
+                    weatherIcon.src = "https://cdn2.iconfinder.com/data/icons/weather-flat-14/64/weather07-1024.png";
+                }
+                else if (data.weather[0].main == "Drizzle") {
+                    weatherIcon.src = "https://cdn-icons-png.flaticon.com/512/1779/1779980.png";
+                }
+                else if (data.weather[0].main == "Mist") {
+                    weatherIcon.src = "https://cdn0.iconfinder.com/data/icons/weather-346/64/fog-weather-mist-1024.png";
+                }
+                document.querySelector(".weather").style.display = "block";
+                document.querySelector(".error").style.display = "none";
+            }
+
+        }
+
+        searchBtn.addEventListener("click", () => {
+            CheckWeather(searchBox.value);
+        })
+
+
+    </script>
+</body>
+
+</html>
